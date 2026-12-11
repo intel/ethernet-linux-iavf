@@ -27,7 +27,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "IAVF" "7" "September 25, 2026" "" "Linux iavf readme"
+.TH "IAVF" "7" "November 24, 2026" "" "Linux iavf readme"
 .SH NAME
 iavf \- iavf -- Intel Adaptive Virtual Function Driver
 .SS Contents
@@ -133,7 +133,7 @@ HW mailbox is used for VF to PF communications (including on Windows)
 .sp
 See the \(dqIntel(R) Ethernet Adapters and Devices User Guide\(dq for additional
 information on . It is available on the Intel website at
-\fI\%https://cdrdv2.intel.com/v1/dl/getContent/705831/\fP
+\X'tty: link https://cdrdv2.intel.com/v1/dl/getContent/705831/'\fI\%https://cdrdv2.intel.com/v1/dl/getContent/705831/\fP\X'tty: link'
 .SH IDENTIFYING YOUR ADAPTER
 .sp
 This driver is compatible with virtual functions bound to devices based on the
@@ -169,7 +169,7 @@ Intel(R) Ethernet Controller E830
 .sp
 For information on how to identify your adapter, and for the latest Intel
 network drivers, refer to the Intel Support website at
-\fI\%https://www.intel.com/support\fP\&.
+\X'tty: link https://www.intel.com/support'\fI\%https://www.intel.com/support\fP\X'tty: link'\&.
 .SH BUILDING AND INSTALLATION
 .SS To Manually Build the Driver
 .INDENT 0.0
@@ -182,11 +182,9 @@ driver tar file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tar zxf iavf\-<x.x.x>.tar.gz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 3. 3
@@ -195,11 +193,9 @@ for the driver tar:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cd iavf\-<x.x.x>/src/
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 4. 3
@@ -207,11 +203,9 @@ Compile the driver module:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make install
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -219,11 +213,9 @@ The binary will be installed as:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 /lib/modules/<KERNEL VER>/updates/drivers/net/ethernet/intel/iavf/iavf.ko
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -235,12 +227,10 @@ driver and then load it:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modinfo iavf
 modprobe iavf
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -249,11 +239,9 @@ kernel before loading the new module:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rmmod iavf; modprobe iavf
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 6. 3
@@ -262,11 +250,9 @@ Assign an IP address to the interface by entering the following, where
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip address add <IP_address>/<netmask bits> dev <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 7. 3
@@ -276,11 +262,9 @@ that is being tested:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ping <IP_address>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -299,11 +283,9 @@ driver tar file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpmbuild \-tb iavf\-<x.x.x>.tar.gz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -322,11 +304,9 @@ following commands, where \fB<RPM>\fP is the location of the RPM file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpm \-Uvh <RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -334,11 +314,9 @@ or:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dnf/yum localinstall <RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 3. 3
@@ -347,11 +325,9 @@ bus, you must also install the auxiliary RPM:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpm \-Uvh <iavf RPM> <auxiliary RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -359,11 +335,9 @@ or:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dnf/yum localinstall <iavf RPM> <auxiliary RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -377,11 +351,9 @@ during installation. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpm \-Uvh auxiliary\-1.0.0\-1.x86_64.rpm \-\-excludepath=/lib/modules/3.10.0\-957.el7.x86_64/source/include/linux/auxiliary_bus.h
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -415,11 +387,9 @@ your console, set dmesg to eight by entering the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dmesg \-n 8
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -434,7 +404,7 @@ This setting is not saved across reboots.
 The driver utilizes the ethtool interface for driver configuration and
 diagnostics, as well as displaying statistical information. The latest ethtool
 version is required for this functionality. Download it at
-\fI\%https://kernel.org/pub/software/network/ethtool/\fP\&.
+\X'tty: link https://kernel.org/pub/software/network/ethtool/'\fI\%https://kernel.org/pub/software/network/ethtool/\fP\X'tty: link'\&.
 .SS Setting VLAN Tag Stripping
 .sp
 If you have applications that require Virtual Functions (VFs) to receive
@@ -455,11 +425,9 @@ from inside the VM in which you are running the VF:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> rxvlan on/off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -467,11 +435,9 @@ or, alternatively:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-offload <ethX> rxvlan on/off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS IEEE 802.1ad (QinQ) Support
@@ -486,12 +452,10 @@ The following are examples of how to configure 802.1ad (QinQ):
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link add link eth0 eth0.24 type vlan proto 802.1ad id 24
 ip link add link eth0.24 eth0.24.371 type vlan proto 802.1Q id 371
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -553,12 +517,10 @@ To enable outer or single 802.1Q VLAN insertion and stripping and disable
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> rxvlan on txvlan on rx\-vlan\-stag\-hw\-parse off
 tx\-vlan\-stag\-hw\-insert off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -567,12 +529,10 @@ To enable outer or single 802.1ad VLAN insertion and stripping and disable
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> rxvlan off txvlan off rx\-vlan\-stag\-hw\-parse on
 tx\-vlan\-stag\-hw\-insert on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -581,11 +541,9 @@ filtering:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> rx\-vlan\-filter on rx\-vlan\-stag\-filter on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -594,11 +552,9 @@ filtering:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> rx\-vlan\-filter off rx\-vlan\-stag\-filter off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Combining QinQ with SR\-IOV VFs
@@ -651,11 +607,9 @@ To see VLAN filtering and offload capabilities, use the following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-k <ethX> | grep vlan
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Application Device Queues (ADQ)
@@ -666,7 +620,7 @@ and allow Tx traffic to be rate limited per application.
 .sp
 The ADQ information contained here is specific to the iavf driver. For more
 details, refer to the E810 ADQ Configuration Guide at:
-\fI\%https://cdrdv2.intel.com/v1/dl/getContent/609008\fP\&.
+\X'tty: link https://cdrdv2.intel.com/v1/dl/getContent/609008'\fI\%https://cdrdv2.intel.com/v1/dl/getContent/609008\fP\X'tty: link'\&.
 .sp
 Requirements:
 .INDENT 0.0
@@ -727,13 +681,11 @@ Use the tc command to create traffic classes. You can create a maximum of
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc qdisc add dev <ethX> root mqprio num_tc <tcs> map <priorities>
 queues <count1@offset1 ...> hw 1 mode channel shaper bw_rlimit
 min_rate <min_rate1 ...> max_rate <max_rate1 ...>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -798,11 +750,9 @@ Enable hardware TC offload on the interface:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> hw\-tc\-offload on
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 4. 3
@@ -810,11 +760,9 @@ Add clsact qdisc to enable adding ingress/egress filters for Rx/Tx:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc qdisc add dev <ethX> clsact
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 5. 3
@@ -822,11 +770,9 @@ Verify successful TC creation after qdisc is created:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc qdisc show dev <ethX> ingress
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -840,12 +786,10 @@ tc0 and 4\-7 for tc1, and max Tx rate set to 1Gbit for tc0 and 3Gbit for tc1:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc qdisc add dev ens4f0 root mqprio num_tc 2 map 0 0 0 0 1 1 1 1 queues
 16@0 16@16 hw 1 mode channel shaper bw_rlimit max_rate 1Gbit 3Gbit
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -875,12 +819,10 @@ To view all TC filters:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter show dev <ethX> ingress
 tc filter show dev <ethX> egress
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS TC Filter Examples
@@ -929,12 +871,10 @@ destination port to the given TC:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev <ethX> protocol ip ingress prio 1 flower dst_ip
 <ip_address> ip_proto tcp dst_port <port_number> skip_sw hw_tc 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -945,12 +885,10 @@ source port to the given TC associated with the given priority:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev <ethX> protocol ip egress prio 1 flower src_ip
 <ip_address> ip_proto tcp src_port <port_number> action skbedit priority 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -961,13 +899,11 @@ destination port to the given TC using the VLAN protocol (802.1Q):
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev <ethX> protocol 802.1Q ingress prio 1 flower
 dst_ip <ip address> eth_type ipv4 ip_proto tcp dst_port <port_number>
 vlan_id <vlan_id> skip_sw hw_tc 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -982,15 +918,13 @@ have different match values.
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev <ethX> protocol ip ingress prio 1 flower ip_proto
 tcp dst_port <port_number> skip_sw hw_tc 1
 
 tc filter add dev <ethX> protocol ip egress prio 1 flower ip_proto tcp
 src_port <port_number> action skbedit priority 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -998,15 +932,13 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tc filter add dev ens4f0 protocol ip ingress prio 1 flower ip_proto
 tcp dst_port 5555 skip_sw hw_tc 1
 
 tc filter add dev ens4f0 protocol ip egress prio 1 flower ip_proto
 tcp src_port 5555 action skbedit priority 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1073,11 +1005,9 @@ Check if the interface is dropping Rx packets due to buffers being full
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-S <ethX> | grep \(dqrx_dropped\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -1086,11 +1016,9 @@ the number of descriptors using \fBethtool \-G\fP:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-G <ethX> rx <N>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1108,11 +1036,9 @@ recommend setting the number of Rx descriptors to 1024 or above. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-G <ethX> rx 2048
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1140,11 +1066,9 @@ To set 16 queue pairs, regardless of what the previous configuration was:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-L <ethX> combined 16 rx 0 tx 0
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1156,11 +1080,9 @@ the \fBrx\fP and \fBtx\fP parameters. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-L <ethX> combined 16
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1170,11 +1092,9 @@ To set 16 Tx queues and 8 Rx queues:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-L <ethX> combined 8 tx 8
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1258,13 +1178,11 @@ the following log errors are written to the log:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 Unable to send opcode 2 to PF, err I40E_ERR_QUEUE_EMPTY, aq_err ok
 Unable to send the message to VF 2 aq_err 12
 ARQ Overflow Error detected
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS MAC address of Virtual Function changes unexpectedly
@@ -1276,7 +1194,7 @@ machine. This static MAC address will survive a VF driver reload.
 .SS Driver buffer overflow fix
 .sp
 The fix to resolve CVE\-2016\-8105, referenced in Intel SA\-00069
-<\fI\%https://www.intel.com/content/www/us/en/security\-center/advisory/intel\-sa\-00069.html\fP>,
+<\X'tty: link https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00069.html'\fI\%https://www.intel.com/content/www/us/en/security\-center/advisory/intel\-sa\-00069.html\fP\X'tty: link'>,
 is included in this and future versions of the driver.
 .SS Compiling the driver
 .sp
@@ -1285,11 +1203,9 @@ may occur:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 Linux kernel source not configured \- missing version.h
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1298,11 +1214,9 @@ tree and entering:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make include/linux/version.h
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Multiple interfaces on same Ethernet broadcast network
@@ -1318,11 +1232,9 @@ entering the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 1 > /proc/sys/net/ipv4/conf/all/arp_filter
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1337,11 +1249,9 @@ can be made permanent by adding the following line to the file
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 net.ipv4.conf.all.arp_filter = 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1388,14 +1298,14 @@ more information, see the systemd.link man page.
 .SH SUPPORT
 .sp
 For general information, go to the Intel support website at
-\fI\%https://www.intel.com/support/\fP
+\X'tty: link https://www.intel.com/support/'\fI\%https://www.intel.com/support/\fP\X'tty: link'
 .sp
 or the Intel Ethernet Linux project hosted by GitHub at
-\fI\%https://github.com/intel/ethernet\-linux\-iavf\fP
+\X'tty: link https://github.com/intel/ethernet-linux-iavf'\fI\%https://github.com/intel/ethernet\-linux\-iavf\fP\X'tty: link'
 .sp
 If an issue is identified with the released source code on a supported kernel
 with a supported adapter, contact Intel Customer Support at
-\fI\%https://www.intel.com/content/www/us/en/support/products/36773/ethernet\-products.html\fP
+\X'tty: link https://www.intel.com/content/www/us/en/support/products/36773/ethernet-products.html'\fI\%https://www.intel.com/content/www/us/en/support/products/36773/ethernet\-products.html\fP\X'tty: link'
 .SH LICENSE
 .sp
 This program is free software; you can redistribute it and/or modify it under

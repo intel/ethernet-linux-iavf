@@ -3170,8 +3170,6 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
 						 virtchnl_stat_str(v_retval));
 					iavf_print_cloud_filter(adapter,
 								&cf->f);
-					if (msglen)
-						dev_err(&adapter->pdev->dev, "%s\n", msg);
 					list_del(&cf->list);
 					kfree(cf);
 					adapter->num_cloud_filters--;
@@ -3208,9 +3206,6 @@ void iavf_virtchnl_completion(struct iavf_adapter *adapter,
 					dev_info(&adapter->pdev->dev, "Failed to add Flow Director filter, error %s\n",
 						 virtchnl_stat_str(v_retval));
 					iavf_print_fdir_fltr(adapter, fdir);
-					if (msglen)
-						dev_err(&adapter->pdev->dev,
-							"%s\n", msg);
 					list_del(&fdir->list);
 					kfree(fdir);
 					adapter->fdir_active_fltr--;
