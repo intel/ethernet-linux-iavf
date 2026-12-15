@@ -24,8 +24,8 @@ static const char iavf_driver_string[] =
 
 #define DRV_VERSION_MAJOR (4)
 #define DRV_VERSION_MINOR (13)
-#define DRV_VERSION_BUILD (78)
-#define DRV_VERSION "4.13.78"
+#define DRV_VERSION_BUILD (82)
+#define DRV_VERSION "4.13.82"
 const char iavf_driver_version[] = DRV_VERSION;
 static const char iavf_copyright[] =
 	"Copyright (C) 2013-2026 Intel Corporation";

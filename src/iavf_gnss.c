@@ -287,9 +287,11 @@ exit:
  */
 static void iavf_gnss_write_pending(struct kthread_work *work)
 {
+	struct iavf_gnss_write_buf *write_buf, *tmp;
 	struct iavf_gnss_serial *gnss_serial;
 	struct iavf_adapter *adapter;
 	struct device *dev;
+	LIST_HEAD(pending);
 
 	gnss_serial = container_of(work,
 				   struct iavf_gnss_serial,
@@ -301,13 +303,15 @@ static void iavf_gnss_write_pending(struct kthread_work *work)
 
 	dev = &adapter->pdev->dev;
 
-	while (!list_empty(&gnss_serial->queue)) {
-		struct iavf_gnss_write_buf *write_buf = NULL;
-		unsigned int bytes;
+	/* Writers requeue the work for anything added after this point, so
+	 * draining a snapshot keeps this invocation bounded.
+	 */
+	mutex_lock(&gnss_serial->gnss_mutex);
+	list_splice_init(&gnss_serial->queue, &pending);
+	mutex_unlock(&gnss_serial->gnss_mutex);
 
-		write_buf = list_first_entry(&gnss_serial->queue,
-					     struct iavf_gnss_write_buf,
-					     queue);
+	list_for_each_entry_safe(write_buf, tmp, &pending, queue) {
+		unsigned int bytes;
 
 		bytes = iavf_gnss_do_write(adapter, write_buf->buf,
 					   write_buf->size);
